@@ -21,10 +21,33 @@ function rateLimited(ip: string, now: number): boolean {
   return false;
 }
 
+const maxBodyBytes = 4 * 1024;
+
+// Vercel sets x-vercel-forwarded-for and x-real-ip itself. The leftmost x-forwarded-for entry is
+// whatever the client sent, so only the rightmost one (added by the nearest proxy) is used.
 function clientIp(request: Request): string {
-  const forwarded =
-    request.headers.get("x-vercel-forwarded-for") ?? request.headers.get("x-forwarded-for");
-  return forwarded?.split(",")[0]?.trim() || request.headers.get("x-real-ip") || "unknown";
+  const vercel = request.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim();
+  if (vercel) return vercel;
+  const real = request.headers.get("x-real-ip")?.trim();
+  if (real) return real;
+  return request.headers.get("x-forwarded-for")?.split(",").at(-1)?.trim() || "unknown";
+}
+
+function sameOrigin(request: Request): boolean {
+  const origin = request.headers.get("origin");
+  if (!origin) return true;
+  let originHost: string;
+  try {
+    originHost = new URL(origin).host;
+  } catch {
+    return false;
+  }
+  const hosts = [
+    new URL(request.url).host,
+    request.headers.get("x-forwarded-host"),
+    request.headers.get("host"),
+  ];
+  return hosts.some((host) => host && host === originHost);
 }
 
 function reply(body: IdeasResponse, status: number, headers?: HeadersInit) {
@@ -35,6 +58,16 @@ function reply(body: IdeasResponse, status: number, headers?: HeadersInit) {
 }
 
 export async function POST(request: Request) {
+  if (!sameOrigin(request)) {
+    return reply({ ok: false, reason: "invalid", message: "Requests must come from this site." }, 403);
+  }
+  if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) {
+    return reply({ ok: false, reason: "invalid", message: "Send the description as JSON." }, 415);
+  }
+  const tooLarge = () =>
+    reply({ ok: false, reason: "invalid", message: "That description is too long." }, 413);
+  if (Number(request.headers.get("content-length") ?? 0) > maxBodyBytes) return tooLarge();
+
   if (rateLimited(clientIp(request), Date.now())) {
     return reply(
       {
@@ -47,9 +80,16 @@ export async function POST(request: Request) {
     );
   }
 
+  let raw: Uint8Array;
+  try {
+    raw = new Uint8Array(await request.arrayBuffer());
+  } catch {
+    raw = new Uint8Array();
+  }
+  if (raw.byteLength > maxBodyBytes) return tooLarge();
   let body: unknown;
   try {
-    body = await request.json();
+    body = JSON.parse(new TextDecoder().decode(raw));
   } catch {
     body = null;
   }

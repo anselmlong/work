@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type CSSProperties, type FormEvent } from "react";
+import { useId, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { maxLength, minLength, type Idea, type IdeasResponse } from "@/lib/ideas";
 import { mailtoHref, whatsappHref } from "@/lib/site";
 import { MailIcon, WhatsAppIcon } from "./icons";
@@ -10,6 +10,8 @@ type State =
   | { kind: "loading" }
   | { kind: "ready"; ideas: Idea[]; description: string }
   | { kind: "error"; message: string; description: string };
+
+const requestTimeoutMs = 20_000;
 
 const examples = [
   "Dental clinic, 6 staff, bookings by phone",
@@ -80,20 +82,26 @@ export function IdeasDemo() {
   const [state, setState] = useState<State>({ kind: "idle" });
   const length = description.trim().length;
   const loading = state.kind === "loading";
+  const inFlight = useRef(false);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (loading || inFlight.current) return;
     const text = description.trim();
     if (text.length < minLength) {
       setState({ kind: "error", message: "Add a few words about your business first.", description: text });
       return;
     }
+    inFlight.current = true;
     setState({ kind: "loading" });
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), requestTimeoutMs);
     try {
       const res = await fetch("/api/ideas", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ description: text }),
+        signal: controller.signal,
       });
       const body = (await res.json().catch(() => null)) as IdeasResponse | null;
       if (body?.ok) {
@@ -115,9 +123,14 @@ export function IdeasDemo() {
     } catch {
       setState({
         kind: "error",
-        message: "The request did not go through. Check your connection and try again.",
+        message: controller.signal.aborted
+          ? "That took too long to come back. Try again in a moment."
+          : "The request did not go through. Check your connection and try again.",
         description: text,
       });
+    } finally {
+      clearTimeout(timeout);
+      inFlight.current = false;
     }
   }
 
