@@ -91,7 +91,7 @@ export const projects: readonly Project[] = [
     image: "/work/massgowhere.webp",
     alt: "MassGoWhere home screen with choices for a Mass, an Adoration room, or Confession",
     summary:
-      "Finds a Mass in Singapore you can still make, by public transport, car or on foot, and tells you when to leave.",
+      "Built for Catholic parishes and churchgoers in Singapore: reads weekly parish bulletins with AI and combines them with live travel times to show which Mass you can still make.",
     lane: "software",
     caseStudy: {
       problem:
@@ -166,7 +166,7 @@ export const projects: readonly Project[] = [
     image: "/work/bots.webp",
     alt: "A page of Telegram bots for daily readings, aircon credits, and a group counter",
     summary:
-      "Bots I run: daily readings at an hour you choose, a warning before aircon credits run out, a counter for group chats.",
+      "Church and community bots I run: daily Catholic Mass readings delivered at an hour you choose, aircon credit alerts, and a group chat counter.",
     lane: "software",
   },
   {

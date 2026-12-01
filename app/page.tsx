@@ -10,14 +10,14 @@ import { lanes, rates, terms, type LaneId } from "@/lib/site";
 
 const laneLabel: Record<LaneId, string> = {
   websites: "Website",
-  software: "Custom software",
-  ai: "AI & automation",
+  software: "Bots & automations",
+  ai: "AI chatbots & assistants",
 };
 
 const steps = [
   {
     title: "A call first",
-    text: "We talk through how the work gets done today and where the time goes. You do not need a spec.",
+    text: "We talk through how your business or church office runs today and where the time goes. You do not need a spec.",
   },
   {
     title: "A fixed quote",
@@ -34,16 +34,23 @@ const steps = [
 ];
 
 const faqs = [
-  { q: "Do I own the site?", a: "Yes." },
+  {
+    q: "Do I own the site?",
+    a: "Yes. On one-off builds, you own everything from day one. On monthly plans, you can cancel anytime after 12 months and take the full code and handover, or buy out early anytime.",
+  },
   { q: "What if you disappear?", a: "Everything's in your name plus a handover doc." },
   { q: "What's not included?", a: "Copywriting, photos, domain purchase, email, branding, and ads." },
+  {
+    q: "What counts as small edits on the care plan?",
+    a: "Up to 30 minutes a month of text, photo, price or schedule updates (does not roll over). Larger changes are quoted separately or billed at S$35/hr.",
+  },
   {
     q: "Do contact forms handle personal data properly?",
     a: "Contact forms come with a privacy notice. Small and PDPA-friendly.",
   },
   {
-    q: "How are custom software and AI projects priced?",
-    a: "After a call I send a fixed quote. Custom software starts from S$2,500, and AI and automation from S$1,500.",
+    q: "How are bots and AI projects priced?",
+    a: "After a short call I send a fixed quote. Bots and automations start from S$800 setup + S$79/mo, and AI chatbots start from S$1,200 setup + S$99/mo for hosting, monitoring and updates.",
   },
   {
     q: "What happens to what I type into the AI demo?",
@@ -65,7 +72,7 @@ function Hero() {
             id="hero-title"
             className="display text-[3.1rem] sm:text-[4.75rem] lg:col-span-8 lg:text-[6rem]"
           >
-            {["Software and AI", "that take work", "off your plate."].map((line, i) => (
+            {["Websites and AI", "that take work", "off your plate."].map((line, i) => (
               <span key={line} className="rise block" style={{ "--i": i } as CSSProperties}>
                 {line}
               </span>
@@ -73,22 +80,31 @@ function Hero() {
           </h1>
           <div className="rise lg:col-span-4 lg:pt-5" style={{ "--i": 3 } as CSSProperties}>
             <p className="max-w-[40ch] text-[1.25rem] leading-relaxed">
-              I&apos;m Anselm Long, an independent software engineer in Singapore. I build websites,
-              custom software and AI automation for companies that would rather spend their time on
-              the business.
+              Advocata Studios builds websites, custom software and practical AI automation for
+              small businesses, churches and ministries in Singapore.
             </p>
-            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <WhatsAppButton label="Message me on WhatsApp" size="lg" />
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link
-                href="#demo"
-                className="inline-flex min-h-11 items-center gap-2 font-medium text-cobalt underline decoration-cobalt/40 hover:decoration-cobalt"
+                href="/inquire"
+                className="inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-cobalt px-7 text-lg font-medium text-paper transition-colors duration-200 hover:bg-cobalt-deep"
               >
-                Try the AI demo
+                Get a fixed quote
                 <ArrowIcon />
               </Link>
+              <WhatsAppButton label="WhatsApp" size="lg" tone="outline" />
             </div>
-            <p className="mt-8 max-w-[40ch] border-t border-rule pt-5 text-base text-ink-soft">
-              Software engineering experience at Visa and at Open Government Products (GovTech).
+            <p className="mt-4">
+              <Link
+                href="#demo"
+                className="inline-flex min-h-11 items-center gap-2 text-base font-medium text-cobalt underline decoration-cobalt/40 hover:decoration-cobalt"
+              >
+                Or try the live AI demo
+                <ArrowIcon />
+              </Link>
+            </p>
+            <p className="mt-6 max-w-[40ch] border-t border-rule pt-5 text-base text-ink-soft">
+              Run directly by Anselm Long, with software engineering experience at Visa and Open
+              Government Products (GovTech).
             </p>
           </div>
         </div>
@@ -139,9 +155,10 @@ function Services() {
         <h2 id="services-title" className="display text-[2.5rem] sm:text-[3.5rem] lg:col-span-5">
           Three kinds of work, one person accountable.
         </h2>
-        <p className="max-w-[48ch] text-ink-soft lg:col-span-6 lg:col-start-7 lg:self-end">
-          Start with a website, or go straight to the part of the business that eats the most hours.
-          Each job is quoted at a fixed price before it begins.
+        <p className="max-w-[50ch] text-ink-soft lg:col-span-6 lg:col-start-7 lg:self-end">
+          Built for small businesses (shops, clinics, tuition centres, F&amp;B, contractors) and for
+          churches and ministries (parish sites, event signups, bulletins, community tools). Every
+          job is quoted at a fixed price before it begins.
         </p>
       </div>
       <ol className="mt-14 border-t border-ink">
@@ -158,7 +175,16 @@ function Services() {
                 ))}
               </ul>
             </div>
-            <p className="tnum display text-[1.6rem] md:col-span-3 md:text-right">{lane.price}</p>
+            <div className="flex flex-col items-start justify-between gap-2 md:col-span-3 md:items-end md:text-right">
+              <p className="tnum display text-[1.6rem]">{lane.price}</p>
+              <Link
+                href={`/inquire?package=${lane.id}`}
+                className="inline-flex min-h-11 items-center gap-1.5 text-base font-medium text-cobalt underline decoration-cobalt/40 hover:decoration-cobalt"
+              >
+                Get a quote
+                <ArrowIcon />
+              </Link>
+            </div>
           </li>
         ))}
       </ol>
@@ -174,7 +200,8 @@ function Work() {
           Selected work
         </h2>
         <p className="max-w-[48ch] text-ink-soft lg:col-span-6 lg:col-start-7 lg:self-end">
-          Everything here is live and in use. Open the site and try it, or read how it was built.
+          Everything here is live and in use, from business booking flows to Singapore parish tools.
+          Open the site and try it, or read how it was built.
         </p>
       </div>
 
@@ -318,18 +345,41 @@ function Pricing() {
               })}
             </dl>
             <p className="tnum mt-6">{terms}</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link
+                href="/inquire?package=monthly"
+                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-cobalt px-5 text-base font-medium text-paper transition-colors hover:bg-cobalt-deep"
+              >
+                Start a monthly website
+                <ArrowIcon />
+              </Link>
+              <Link
+                href="/inquire?package=one-pager"
+                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-ink/25 bg-paper px-5 text-base font-medium text-ink transition-colors hover:border-cobalt hover:text-cobalt"
+              >
+                Request a one-off quote
+                <ArrowIcon />
+              </Link>
+            </div>
           </div>
           <div className="lg:col-span-4 lg:border-l lg:border-rule lg:pl-12">
-            <h3 className="display text-[1.9rem]">Software and AI</h3>
+            <h3 className="display text-[1.9rem]">Bots and AI</h3>
             <dl className="mt-6 border-t border-ink">
               {fromPrices.map((lane) => (
                 <div key={lane.id} className="border-b border-rule py-5">
                   <dt className="font-medium">{lane.name}</dt>
-                  <dd className="tnum display mt-1 text-[2rem] text-cobalt">{lane.price}</dd>
+                  <dd className="tnum display mt-1 text-[1.75rem] text-cobalt">{lane.price}</dd>
                 </div>
               ))}
             </dl>
-            <p className="mt-6 text-ink-soft">Fixed quote after a call.</p>
+            <p className="mt-6 text-ink-soft">Fixed quote after a short call.</p>
+            <Link
+              href="/inquire"
+              className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-5 text-base font-medium text-paper transition-colors hover:bg-cobalt"
+            >
+              Request a quote
+              <ArrowIcon />
+            </Link>
           </div>
         </div>
         <p className="mt-12 border-t border-rule pt-6 text-base text-ink-soft">
@@ -349,13 +399,13 @@ function About() {
         </h2>
         <div className="lg:col-span-7">
           <p className="display text-[1.75rem] leading-snug sm:text-[2.1rem]">
-            I build software for businesses directly, from the first call to the handover. You deal
-            with one person, who writes the code and answers the messages.
+            Advocata Studios is run directly by Anselm Long, from the first call to the handover.
+            You deal with one engineer, who writes the code and answers the messages.
           </p>
           <p className="mt-8 max-w-[60ch] text-ink-soft">
-            I have done software engineering at Visa and at Open Government Products (GovTech).
-            The work on this page, from booking flows to a daily word game, is what I
-            build now.
+            I have software engineering experience at Visa and Open Government Products (GovTech).
+            Today I build websites, custom tools and practical AI automation for small businesses,
+            churches and ministries in Singapore.
           </p>
           <dl className="mt-10 grid gap-6 border-t border-ink pt-6 sm:grid-cols-2">
             <div>

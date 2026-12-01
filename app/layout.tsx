@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Source_Serif_4 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import { siteUrl } from "@/lib/site";
+import { brandName, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const sans = Geist({
@@ -17,15 +17,15 @@ const display = Source_Serif_4({
   display: "swap",
 });
 
-const title = "Anselm Long, software and AI for your business";
+const title = "Advocata Studios, websites and AI for Singapore businesses and churches";
 const description =
-  "Independent software engineer in Singapore. Websites, custom software and AI automation that take work off your plate, at a fixed price.";
+  "Advocata Studios builds websites, custom software and practical AI automation for small businesses, churches and ministries in Singapore. Run directly by Anselm Long.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: title,
-    template: "%s | Anselm Long",
+    template: `%s | ${brandName}`,
   },
   description,
   alternates: {
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_SG",
     url: siteUrl,
-    siteName: "Anselm Long",
+    siteName: brandName,
   },
   twitter: {
     card: "summary_large_image",

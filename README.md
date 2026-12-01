@@ -1,6 +1,6 @@
-# Anselm Long
+# Advocata Studios
 
-Freelance site for Anselm Long, an independent software engineer in Singapore. It sells three kinds of work (websites, custom software, and AI and automation) and proves the AI lane with a live demo. Live at https://work.anselmlong.com.
+Studio site for Advocata Studios, run directly by Anselm Long in Singapore. It sells three kinds of work (websites, custom software, and AI and automation) to small businesses, churches and ministries, proves the AI lane with a live demo, and routes leads into a fixed-quote brief at `/inquire`. Live at https://work.anselmlong.com.
 
 ## Run it
 
@@ -20,8 +20,9 @@ npm run lint
 - `PRODUCT.md` is the brief. Its rules on copy (exact rate card, no em dashes, no invented numbers) are binding.
 - `DESIGN.md` records the visual system.
 - `lib/projects.ts` is the one list of work. Projects with a `caseStudy` get a page at `/work/<slug>`; the rest appear in the compact list on the home page.
-- `lib/site.ts` holds contact links, the service lanes and the website rate card.
-- `app/api/ideas/route.ts` is the only server route. It powers the AI demo.
+- `lib/site.ts` holds the studio name, contact links, the service lanes and the website rate card.
+- `app/api/ideas/route.ts` powers the AI demo.
+- `app/inquire/` and `app/admin/quote/` handle the project brief and quote builder pipeline.
 
 ## The AI demo
 

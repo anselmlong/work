@@ -1,6 +1,6 @@
 ---
-name: Anselm Long
-description: A light editorial page set like a consultant's quotation, for Singapore owners buying software and AI work.
+name: Advocata Studios
+description: A light editorial page set like a consultant's quotation, for Singapore small businesses, churches and ministries buying websites, custom software and AI work.
 colors:
   paper: "#f5f1e8"
   paper-deep: "#ece6d9"
@@ -83,7 +83,7 @@ Buttons and chips are pills. Screenshots have 8 to 12px corners, sheets 16px, li
 
 ## Components
 
-The primary action is a cobalt pill with the WhatsApp glyph, in the header on every page and again in the hero and contact. Secondary actions are ink pills (Read the case study, Visit site) or underlined cobalt links. Service lanes are ruled line items with the price set right in serif. The rate card is a definition list split from the exact rate strings, so the wording never changes. Questions use native disclosures with a drawn plus that turns into a minus. The demo is a sheet-like input with a character count, example chips, shimmer placeholders while loading, and three idea sheets with a three-step size meter.
+The primary action is a cobalt pill linking to `/inquire` ("Get a quote" in the header, "Get a fixed quote" in the hero, and quote buttons in the pricing sheet and AI demo), paired with WhatsApp and email as secondary actions. Other secondary actions are ink pills (Read the case study, Visit site, Request a quote) or underlined cobalt links. Service lanes are ruled line items with the price and a quote link set right. The rate card is a definition list split from the exact rate strings, so the wording never changes. Questions use native disclosures with a drawn plus that turns into a minus. The demo is a sheet-like input with a character count, example chips for businesses and churches, shimmer placeholders while loading, and three idea sheets with a three-step size meter.
 
 ## Motion
 

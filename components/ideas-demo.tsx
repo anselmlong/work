@@ -1,9 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useId, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { maxLength, minLength, type Idea, type IdeasResponse } from "@/lib/ideas";
-import { mailtoHref, whatsappHref } from "@/lib/site";
-import { MailIcon, WhatsAppIcon } from "./icons";
+import { brandName, mailtoHref, whatsappHref } from "@/lib/site";
+import { ArrowIcon, MailIcon, WhatsAppIcon } from "./icons";
 
 type State =
   | { kind: "idle" }
@@ -15,8 +16,8 @@ const requestTimeoutMs = 20_000;
 
 const examples = [
   "Dental clinic, 6 staff, bookings by phone",
-  "Renovation contractor, quotes sent over WhatsApp",
   "Tuition centre, parents keep asking about class schedules",
+  "Church office, weekly bulletins and volunteer rosters",
 ];
 
 const sizeLabel: Record<Idea["size"], string> = {
@@ -29,33 +30,49 @@ const sizeSteps: Record<Idea["size"], number> = { small: 1, medium: 2, larger: 3
 
 function enquiry(description: string, ideas?: Idea[]) {
   const lines = [
-    "Hi Anselm, I tried the AI ideas demo on your site.",
-    `My business: ${description}`,
+    `Hi Anselm, I tried the AI ideas demo on ${brandName}.`,
+    `About us: ${description}`,
   ];
   if (ideas) lines.push(`Ideas I would like to talk about: ${ideas.map((idea) => idea.title).join("; ")}`);
   return lines.join("\n");
 }
 
+function quoteContext(description: string, ideas?: Idea[]) {
+  const parts = [description.trim()];
+  if (ideas && ideas.length > 0) {
+    parts.push(`AI ideas: ${ideas.map((idea) => idea.title).join("; ")}`);
+  }
+  return parts.join(" | ").slice(0, 500);
+}
+
 function TalkButtons({ description, ideas }: { description: string; ideas?: Idea[] }) {
   const text = enquiry(description, ideas);
+  const inquireHref = `/inquire?package=ai&context=${encodeURIComponent(quoteContext(description, ideas))}`;
   return (
-    <div className="flex flex-col gap-3 sm:flex-row">
+    <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+      <Link
+        href={inquireHref}
+        className="inline-flex min-h-13 items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-paper px-6 font-medium text-cobalt-deep transition-colors hover:bg-sheet"
+      >
+        Turn this into a quote
+        <ArrowIcon />
+      </Link>
       <a
         href={whatsappHref(text)}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex min-h-13 items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-paper px-6 font-medium text-cobalt-deep transition-colors hover:bg-sheet"
+        className="inline-flex min-h-13 items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-paper/50 px-6 font-medium text-paper transition-colors hover:border-paper hover:bg-paper/10"
       >
         <WhatsAppIcon />
-        Talk to me about this
+        WhatsApp
         <span className="sr-only"> (opens WhatsApp in a new tab)</span>
       </a>
       <a
-        href={mailtoHref("AI ideas for my business", text)}
+        href={mailtoHref(`AI ideas from ${brandName}`, text)}
         className="inline-flex min-h-13 items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-paper/50 px-6 font-medium text-paper transition-colors hover:border-paper hover:bg-paper/10"
       >
         <MailIcon />
-        Or send an email
+        Email
       </a>
     </div>
   );
@@ -89,7 +106,11 @@ export function IdeasDemo() {
     if (loading || inFlight.current) return;
     const text = description.trim();
     if (text.length < minLength) {
-      setState({ kind: "error", message: "Add a few words about your business first.", description: text });
+      setState({
+        kind: "error",
+        message: "Add a few words about your business or church first.",
+        description: text,
+      });
       return;
     }
     inFlight.current = true;
@@ -140,11 +161,12 @@ export function IdeasDemo() {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5">
             <h2 id="demo-title" className="display text-[2.75rem] sm:text-[4rem]">
-              What could AI do for your business?
+              What could AI do for your business or church?
             </h2>
             <p className="mt-6 max-w-[44ch] text-paper/85">
-              Describe the business in a sentence or two. You get three concrete ideas in plain
-              language: what each one does, what it saves you, and roughly how big a job it is.
+              Describe your business, church or ministry in a sentence or two. You get three
+              concrete ideas in plain language: what each one does, what it saves you, and roughly
+              how big a job it is.
             </p>
             <p className="mt-4 max-w-[44ch] text-base text-paper/70">
               Written live by an AI model. Nothing you type is stored on this site.
@@ -153,7 +175,7 @@ export function IdeasDemo() {
 
           <form onSubmit={submit} className="lg:col-span-7" aria-busy={loading}>
             <label htmlFor={inputId} className="block text-lg font-medium">
-              Your business
+              Your business or church
             </label>
             <div className="demo-sheet mt-3 rounded-2xl bg-sheet p-2 text-ink shadow-[0_24px_60px_-30px_rgba(10,14,50,0.7)] has-[textarea:focus]:outline-2 has-[textarea:focus]:outline-offset-4 has-[textarea:focus]:outline-paper">
               <textarea
@@ -201,7 +223,7 @@ export function IdeasDemo() {
         <div aria-live="polite" className="mt-16">
           {state.kind === "loading" && (
             <div>
-              <p className="sr-only">Writing three ideas for your business.</p>
+              <p className="sr-only">Writing three ideas for your organisation.</p>
               <ul className="grid gap-5 md:grid-cols-3" aria-hidden="true">
                 {[0, 1, 2].map((n) => (
                   <li key={n} className="rounded-2xl bg-sheet p-7">
@@ -217,7 +239,7 @@ export function IdeasDemo() {
 
           {state.kind === "ready" && (
             <div>
-              <h3 className="sr-only">Three ideas for your business</h3>
+              <h3 className="sr-only">Three ideas for your organisation</h3>
               <ol className="grid gap-5 md:grid-cols-3">
                 {state.ideas.map((idea, index) => (
                   <li

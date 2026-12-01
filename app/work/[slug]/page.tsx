@@ -7,6 +7,7 @@ import { ContactSection } from "@/components/contact-section";
 import { ArrowIcon, OutIcon } from "@/components/icons";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { findFlagship, flagships } from "@/lib/projects";
+import { brandName } from "@/lib/site";
 
 export const ensureStatic = "navigation";
 
@@ -18,7 +19,7 @@ const shareImage = {
   url: "/opengraph-image.png",
   width: 1200,
   height: 630,
-  alt: "Anselm Long, independent software engineer in Singapore. Software and AI that take work off your plate: websites, custom software and AI automation.",
+  alt: "Advocata Studios, run by Anselm Long in Singapore. Websites, custom software and practical AI automation for small businesses, churches and ministries.",
 };
 
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
       type: "article",
       locale: "en_SG",
       url: `/work/${project.slug}`,
-      siteName: "Anselm Long",
+      siteName: brandName,
       images: [shareImage],
     },
     twitter: {

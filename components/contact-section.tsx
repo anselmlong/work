@@ -1,6 +1,7 @@
-import { GitHubIcon, MailIcon } from "./icons";
+import Link from "next/link";
+import { ArrowIcon, GitHubIcon, MailIcon } from "./icons";
 import { WhatsAppButton } from "./site-chrome";
-import { email, github, mailtoHref } from "@/lib/site";
+import { brandName, email, github, mailtoHref } from "@/lib/site";
 
 export function ContactSection() {
   return (
@@ -11,14 +12,21 @@ export function ContactSection() {
             Tell me what is taking up your time.
           </h2>
           <p className="mt-6 max-w-[52ch] text-paper/80">
-            A sentence or two about the business and the work you want gone is enough to start. I
-            reply personally.
+            A sentence or two about your business or church and the work you want off your plate is
+            enough to start. Anselm replies personally.
           </p>
         </div>
         <div className="flex flex-col items-start gap-4 lg:col-span-5 lg:items-stretch lg:self-end">
-          <WhatsAppButton label="Message me on WhatsApp" size="lg" tone="paper" />
+          <Link
+            href="/inquire"
+            className="inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-paper px-7 text-lg font-medium text-cobalt-deep transition-colors hover:bg-sheet"
+          >
+            Fill out a 60-second project brief
+            <ArrowIcon />
+          </Link>
+          <WhatsAppButton label="Message me on WhatsApp" size="lg" tone="outline-dark" />
           <a
-            href={mailtoHref("A project")}
+            href={mailtoHref(`A project for ${brandName}`)}
             className="inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full border border-paper/40 px-7 text-lg transition-colors hover:border-paper hover:bg-paper/10"
           >
             <MailIcon />
