@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { WhatsAppIcon } from "./icons";
+import { ArrowIcon, WhatsAppIcon } from "./icons";
 import { brandName, email, github, mailtoHref, whatsappHref } from "@/lib/site";
 
 const nav = [
@@ -22,47 +22,40 @@ export function WhatsAppButton({
   size?: "md" | "lg";
   tone?: "cobalt" | "paper" | "outline" | "outline-dark";
 }) {
-  const sizing = size === "lg" ? "min-h-14 px-7 text-lg" : "min-h-11 px-4 text-base";
+  const sizing = size === "lg" ? "min-h-13 px-6 text-base" : "min-h-11 px-4 text-sm";
   const colors =
     tone === "paper"
-      ? "bg-white text-obsidian hover:bg-paper"
+      ? "bg-paper text-ink hover:bg-paper-deep"
       : tone === "outline"
-        ? "border border-ink/20 bg-sheet text-ink hover:border-cobalt hover:text-cobalt"
+        ? "border border-rule bg-paper-deep/60 text-ink hover:border-cobalt hover:text-cobalt"
         : tone === "outline-dark"
-          ? "border border-white/25 bg-white/[0.06] text-white backdrop-blur-sm hover:border-white/60 hover:bg-white/[0.12]"
-          : "bg-cobalt text-white hover:bg-cobalt-deep";
+          ? "border border-white/25 bg-transparent text-paper hover:border-paper hover:bg-white/10"
+          : "bg-cobalt text-paper hover:bg-cobalt-deep";
   return (
     <a
       href={whatsappHref(text)}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex items-center justify-center gap-2.5 rounded-full font-medium transition-colors duration-200 ${sizing} ${colors}`}
+      className={`inline-flex items-center justify-center gap-2.5 rounded-[4px] font-medium transition-colors duration-150 ${sizing} ${colors}`}
     >
       <WhatsAppIcon />
-      {label}
+      <span>{label}</span>
       <span className="sr-only"> (opens WhatsApp in a new tab)</span>
     </a>
   );
 }
 
-export function SiteHeader({ variant = "light" }: { variant?: "light" | "dark" }) {
-  const dark = variant === "dark";
+export function SiteHeader() {
   return (
     <>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <header
-        className={`sticky top-0 z-40 border-b backdrop-blur-md ${
-          dark
-            ? "on-dark border-white/10 bg-obsidian/90 text-white"
-            : "border-rule/80 bg-paper/95 text-ink supports-[backdrop-filter]:bg-paper/85"
-        }`}
-      >
-        <div className="mx-auto flex h-[4.5rem] max-w-[84rem] items-center justify-between gap-4 px-4 sm:px-8">
+      <header className="sticky top-0 z-40 border-b border-rule bg-paper/95 backdrop-blur-sm">
+        <div className="mx-auto flex h-16 max-w-[88rem] items-center justify-between gap-4 px-4 sm:px-8">
           <Link
             href="/"
-            className="display inline-flex min-h-11 items-center text-[1.4rem] tracking-tight"
+            className="display inline-flex min-h-11 items-center text-[1.35rem] tracking-tight text-ink"
           >
             {brandName}
           </Link>
@@ -72,11 +65,7 @@ export function SiteHeader({ variant = "light" }: { variant?: "light" | "dark" }
                 <li key={href}>
                   <Link
                     href={href}
-                    className={`inline-flex min-h-11 items-center rounded-full px-3.5 text-[0.96rem] transition-colors ${
-                      dark
-                        ? "text-white/75 hover:bg-white/10 hover:text-white"
-                        : "text-ink-soft hover:bg-paper-deep hover:text-ink"
-                    }`}
+                    className="inline-flex min-h-11 items-center border-b-2 border-transparent px-3.5 text-sm font-medium text-ink-soft transition-colors hover:border-cobalt hover:text-ink"
                   >
                     {label}
                   </Link>
@@ -86,13 +75,14 @@ export function SiteHeader({ variant = "light" }: { variant?: "light" | "dark" }
           </nav>
           <div className="flex items-center gap-2.5">
             <div className="hidden sm:block">
-              <WhatsAppButton tone={dark ? "outline-dark" : "outline"} />
+              <WhatsAppButton tone="outline" />
             </div>
             <Link
               href="/inquire"
-              className="inline-flex min-h-11 items-center justify-center rounded-full bg-cobalt px-4 text-base font-medium text-white transition-colors duration-200 hover:bg-[#3150ff] sm:px-5"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[4px] bg-cobalt px-4 text-sm font-medium text-paper transition-colors hover:bg-cobalt-deep"
             >
-              Get a quote
+              <span>Get a quote</span>
+              <ArrowIcon />
             </Link>
           </div>
         </div>
@@ -104,16 +94,19 @@ export function SiteHeader({ variant = "light" }: { variant?: "light" | "dark" }
 export function SiteFooter() {
   return (
     <footer className="border-t border-rule bg-paper">
-      <div className="mx-auto flex max-w-[84rem] flex-col gap-4 px-4 py-10 text-base text-ink-soft sm:flex-row sm:items-center sm:justify-between sm:px-8">
+      <div className="mx-auto flex max-w-[88rem] flex-col gap-4 px-4 py-10 text-sm text-ink-soft sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <p>{brandName}, Singapore. Run directly by Anselm Long.</p>
-        <ul className="flex flex-wrap gap-x-5">
+        <ul className="flex flex-wrap gap-x-6">
           <li>
             <Link href="/inquire" className="inline-flex min-h-11 items-center underline hover:text-ink">
               Start a project
             </Link>
           </li>
           <li>
-            <a href={mailtoHref("A project for Advocata Studios")} className="inline-flex min-h-11 items-center underline hover:text-ink">
+            <a
+              href={mailtoHref("A project for Advocata Studios")}
+              className="inline-flex min-h-11 items-center underline hover:text-ink"
+            >
               {email}
             </a>
           </li>

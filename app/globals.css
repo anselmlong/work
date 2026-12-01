@@ -1,23 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #f8f7f3;
-  --paper-deep: #efede6;
+  --paper: #fafaf8;
+  --paper-deep: #f0f0ee;
   --sheet: #ffffff;
-  --ink: #0f1117;
-  --ink-soft: #525763;
-  --rule: #dfddd5;
-  --cobalt: #2541e8;
-  --cobalt-deep: #1a30b8;
-  --cobalt-wash: #c7d2fe;
-  --obsidian: #0b0d13;
-  --obsidian-card: #131722;
+  --ink: #0d0d0d;
+  --ink-soft: #52565e;
+  --rule: #d8d8d6;
+  --cobalt: #1e40af;
+  --cobalt-deep: #17308a;
+  --cobalt-wash: #dbe4ff;
+  --obsidian: #0d0d0d;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
   --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-display-face), Georgia, serif;
+  --font-display: var(--font-display-face), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, monospace;
   --color-paper: var(--paper);
   --color-paper-deep: var(--paper-deep);
   --color-sheet: var(--sheet);
@@ -28,13 +28,12 @@
   --color-cobalt-deep: var(--cobalt-deep);
   --color-cobalt-wash: var(--cobalt-wash);
   --color-obsidian: var(--obsidian);
-  --color-obsidian-card: var(--obsidian-card);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 5rem;
     scrollbar-color: var(--ink-soft) var(--paper);
     -webkit-text-size-adjust: 100%;
   }
@@ -49,9 +48,8 @@
     background: var(--paper);
     color: var(--ink);
     font-family: var(--font-sans);
-    font-size: 1.1875rem;
+    font-size: 1.0625rem;
     line-height: 1.6;
-    font-feature-settings: "ss01";
     text-rendering: optimizeLegibility;
   }
 
@@ -62,7 +60,7 @@
 
   :focus-visible {
     outline: 2px solid var(--cobalt);
-    outline-offset: 3px;
+    outline-offset: 2px;
   }
 
   .on-dark :focus-visible {
@@ -74,11 +72,12 @@
   }
 
   a {
-    text-underline-offset: 0.2em;
+    text-underline-offset: 0.22em;
     text-decoration-thickness: 1px;
   }
 
-  textarea {
+  textarea,
+  input {
     caret-color: var(--cobalt);
   }
 }
@@ -87,8 +86,8 @@
   .display {
     font-family: var(--font-display);
     font-optical-sizing: auto;
-    font-weight: 560;
-    letter-spacing: -0.022em;
+    font-weight: 600;
+    letter-spacing: -0.028em;
     line-height: 1.02;
     text-wrap: balance;
   }
@@ -121,21 +120,54 @@
   }
 
   .shot {
-    box-shadow:
-      0 1px 0 rgba(25, 23, 20, 0.06),
-      0 18px 40px -18px rgba(25, 23, 20, 0.35);
+    border: 1px solid var(--rule);
+  }
+
+  .specimen-range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 2px;
+    background: var(--rule);
+    border-radius: 1px;
+    cursor: pointer;
+  }
+
+  .specimen-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    background: var(--cobalt);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--cobalt);
+    transition: transform 150ms var(--ease-out);
+  }
+
+  .specimen-range::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+  }
+
+  .specimen-range::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    background: var(--cobalt);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--cobalt);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .rise {
-    animation: rise 900ms var(--ease-out) both;
-    animation-delay: calc(var(--i, 0) * 90ms);
+    animation: rise 700ms var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 70ms);
   }
 
   .sheet-in {
-    animation: sheet-in 700ms var(--ease-out) both;
-    animation-delay: calc(var(--i, 0) * 120ms);
+    animation: sheet-in 520ms var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 90ms);
   }
 
   .shimmer {
@@ -152,20 +184,18 @@
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(0.35em);
-    filter: blur(6px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
     transform: none;
-    filter: none;
   }
 }
 
 @keyframes sheet-in {
   from {
     opacity: 0;
-    transform: translateY(18px) rotate(-0.6deg);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;

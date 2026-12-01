@@ -4,14 +4,13 @@ import Link from "next/link";
 import { useState } from "react";
 import { terms } from "@/lib/site";
 import { ArrowIcon } from "./icons";
-import { SpotlightCard } from "./spotlight-card";
 
 type BillingMode = "monthly" | "one-off";
 
 type Tier = {
   id: string;
   name: string;
-  badge?: string;
+  tag?: string;
   price: string;
   subline: string;
   description: string;
@@ -26,7 +25,7 @@ const monthlyTiers: readonly Tier[] = [
     id: "starter-monthly",
     name: "Starter Website",
     price: "S$79/mo",
-    subline: "S$190 setup, 12-month minimum",
+    subline: "S$190 setup · 12-month minimum",
     description: "A sharp one-page site built to turn Google and Carousell visitors into WhatsApp enquiries.",
     features: [
       "Custom mobile-first one-page design",
@@ -41,13 +40,13 @@ const monthlyTiers: readonly Tier[] = [
   {
     id: "business-monthly",
     name: "Business Website",
-    badge: "Most popular",
+    tag: "MOST POPULAR",
     price: "S$139/mo",
-    subline: "S$290 setup, 12-month minimum",
+    subline: "S$290 setup · 12-month minimum",
     description: "Up to 5 pages for growing small businesses, clinics, tuition centres and local teams.",
     features: [
       "Up to 5 custom pages (services, about, booking, FAQ)",
-      "Structured enquiry or event signup flow",
+      "Structured enquiry or booking flow",
       "Hosting, SSL, backups and performance care",
       "Up to 30 min/mo of small updates included",
       "Full handover after 12 months, or buy out anytime",
@@ -60,7 +59,7 @@ const monthlyTiers: readonly Tier[] = [
     id: "bots-ai-monthly",
     name: "Bots & AI Assistants",
     price: "From S$800",
-    subline: "+ S$79/mo (bots) or + S$99/mo (AI chatbots)",
+    subline: "+ S$79/mo bots · + S$99/mo AI chatbots",
     description: "WhatsApp/Telegram bots and AI assistants trained on your docs, pricing or FAQs.",
     features: [
       "Bots & automations: from S$800 setup + S$79/mo",
@@ -94,7 +93,7 @@ const oneOffTiers: readonly Tier[] = [
   {
     id: "business-one-off",
     name: "Up to 5-page Website",
-    badge: "Best for established brands",
+    tag: "UPFRONT BUILD",
     price: "S$990",
     subline: "+ S$39/mo care plan",
     description: "Full multi-page presence for businesses and organisations that prefer a single upfront payment.",
@@ -143,107 +142,80 @@ export function PricingSection() {
     <section
       id="pricing"
       aria-labelledby="pricing-title"
-      className="mx-auto max-w-[84rem] px-4 py-24 sm:px-8 sm:py-32"
+      className="border-b border-rule bg-paper"
     >
-      <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-        <div className="max-w-[42rem]">
-          <p className="text-sm font-medium uppercase tracking-[0.12em] text-cobalt">
-            Transparent pricing
-          </p>
-          <h2 id="pricing-title" className="display mt-3 text-[2.5rem] sm:text-[3.5rem]">
-            Simple monthly plans, or pay once.
-          </h2>
-          <p className="mt-4 text-ink-soft">
-            No surprise agency retainers. Every project gets a clear fixed quote after a short call.
-          </p>
+      <div className="mx-auto max-w-[88rem] px-4 py-20 sm:px-8 sm:py-28">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-[42rem]">
+            <h2 id="pricing-title" className="display text-[2.4rem] sm:text-[3.4rem]">
+              Simple monthly plans, or pay once.
+            </h2>
+            <p className="mt-4 text-ink-soft">
+              No surprise agency retainers. Every project gets a clear fixed quote after a short call.
+            </p>
+          </div>
+
+          <div
+            role="group"
+            aria-label="Billing preference"
+            className="inline-flex self-start rounded-[4px] border border-rule bg-paper-deep p-1"
+          >
+            <button
+              type="button"
+              onClick={() => setMode("monthly")}
+              aria-pressed={mode === "monthly"}
+              className={`min-h-11 rounded-[3px] px-5 text-sm font-medium transition-colors ${
+                mode === "monthly"
+                  ? "bg-ink text-paper"
+                  : "text-ink-soft hover:text-ink"
+              }`}
+            >
+              Monthly plans
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode("one-off")}
+              aria-pressed={mode === "one-off"}
+              className={`min-h-11 rounded-[3px] px-5 text-sm font-medium transition-colors ${
+                mode === "one-off"
+                  ? "bg-ink text-paper"
+                  : "text-ink-soft hover:text-ink"
+              }`}
+            >
+              One-off builds
+            </button>
+          </div>
         </div>
 
-        <div
-          role="group"
-          aria-label="Billing preference"
-          className="inline-flex self-start rounded-full border border-rule bg-paper-deep p-1.5"
-        >
-          <button
-            type="button"
-            onClick={() => setMode("monthly")}
-            aria-pressed={mode === "monthly"}
-            className={`min-h-11 rounded-full px-5 text-base font-medium transition-all ${
-              mode === "monthly"
-                ? "bg-ink text-white shadow-sm"
-                : "text-ink-soft hover:text-ink"
-            }`}
-          >
-            Monthly plans
-          </button>
-          <button
-            type="button"
-            onClick={() => setMode("one-off")}
-            aria-pressed={mode === "one-off"}
-            className={`min-h-11 rounded-full px-5 text-base font-medium transition-all ${
-              mode === "one-off"
-                ? "bg-ink text-white shadow-sm"
-                : "text-ink-soft hover:text-ink"
-            }`}
-          >
-            One-off builds
-          </button>
-        </div>
-      </div>
-
-      <div className="mt-12 grid gap-6 lg:grid-cols-3">
-        {tiers.map((tier) => (
-          <SpotlightCard
-            key={tier.id}
-            tone={tier.highlighted ? "dark" : "light"}
-            className={`flex flex-col rounded-3xl border p-7 sm:p-8 transition-transform duration-300 hover:-translate-y-1 ${
-              tier.highlighted
-                ? "on-dark border-cobalt/40 bg-obsidian text-white shadow-[0_24px_60px_-24px_rgba(11,13,19,0.55)]"
-                : "border-rule bg-sheet text-ink shadow-[0_12px_36px_-22px_rgba(15,17,23,0.18)]"
-            }`}
-          >
-            <div className="relative z-10 flex flex-1 flex-col">
+        <div className="mt-12 grid border border-rule bg-sheet lg:grid-cols-3 lg:divide-x lg:divide-rule">
+          {tiers.map((tier) => (
+            <div
+              key={tier.id}
+              className={`flex flex-col border-b border-rule p-7 sm:p-8 lg:border-b-0 ${
+                tier.highlighted ? "bg-paper-deep/55 ring-1 ring-inset ring-cobalt" : ""
+              }`}
+            >
               <div className="flex items-center justify-between gap-3">
-                <h3 className="text-xl font-semibold">{tier.name}</h3>
-                {tier.badge && (
-                  <span className="rounded-full bg-cobalt px-3 py-1 text-xs font-medium text-white">
-                    {tier.badge}
+                <h3 className="text-lg font-semibold text-ink">{tier.name}</h3>
+                {tier.tag && (
+                  <span className="rounded-[3px] bg-cobalt px-2.5 py-1 font-mono text-[11px] font-medium tracking-wider text-paper">
+                    {tier.tag}
                   </span>
                 )}
               </div>
 
-              <p className="tnum display mt-5 text-[2.6rem] leading-none sm:text-[3rem]">
+              <p className="tnum display mt-5 text-[2.5rem] leading-none text-ink sm:text-[2.9rem]">
                 {tier.price}
               </p>
-              <p
-                className={`mt-2 text-sm font-medium ${
-                  tier.highlighted ? "text-cobalt-wash" : "text-cobalt"
-                }`}
-              >
-                {tier.subline}
-              </p>
-              <p
-                className={`mt-4 text-base leading-relaxed ${
-                  tier.highlighted ? "text-white/75" : "text-ink-soft"
-                }`}
-              >
-                {tier.description}
-              </p>
+              <p className="mt-2 font-mono text-xs text-cobalt">{tier.subline}</p>
+              <p className="mt-4 text-sm leading-relaxed text-ink-soft">{tier.description}</p>
 
-              <ul
-                className={`mt-6 space-y-3 border-t pt-6 text-[0.98rem] ${
-                  tier.highlighted
-                    ? "border-white/12 text-white/85"
-                    : "border-rule text-ink-soft"
-                }`}
-              >
+              <ul className="mt-6 space-y-2.5 border-t border-rule pt-6 text-sm text-ink-soft">
                 {tier.features.map((feature) => (
                   <li key={feature} className="flex items-start gap-2.5">
-                    <span
-                      aria-hidden="true"
-                      className={`mt-2 size-1.5 shrink-0 rounded-full ${
-                        tier.highlighted ? "bg-[#7f9bff]" : "bg-cobalt"
-                      }`}
-                    />
+                    <span aria-hidden="true" className="font-mono text-xs text-cobalt">
+                      +
+                    </span>
                     <span>{feature}</span>
                   </li>
                 ))}
@@ -252,44 +224,36 @@ export function PricingSection() {
               <div className="mt-auto pt-8">
                 <Link
                   href={tier.ctaHref}
-                  className={`inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-5 text-base font-medium transition-colors ${
+                  className={`inline-flex min-h-12 w-full items-center justify-between rounded-[4px] px-4 text-sm font-medium transition-colors ${
                     tier.highlighted
-                      ? "bg-cobalt text-white hover:bg-[#3150ff]"
-                      : "bg-ink text-white hover:bg-cobalt"
+                      ? "bg-cobalt text-paper hover:bg-cobalt-deep"
+                      : "border border-ink bg-paper text-ink hover:bg-ink hover:text-paper"
                   }`}
                 >
-                  {tier.ctaLabel}
+                  <span>{tier.ctaLabel}</span>
                   <ArrowIcon />
                 </Link>
               </div>
             </div>
-          </SpotlightCard>
-        ))}
-      </div>
-
-      <div className="mt-10 rounded-2xl border border-rule bg-sheet p-6 sm:p-8">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <h3 className="text-lg font-semibold">Optional add-ons</h3>
-            <p className="mt-1 text-base text-ink-soft">
-              Add only what you need to any website plan.
-            </p>
-          </div>
-          <ul className="tnum flex flex-wrap gap-2.5">
-            {addons.map((addon) => (
-              <li
-                key={addon.name}
-                className="inline-flex items-center gap-2 rounded-full border border-rule bg-paper px-4 py-2 text-sm"
-              >
-                <span className="text-ink-soft">{addon.name}</span>
-                <span className="font-semibold text-ink">{addon.price}</span>
-              </li>
-            ))}
-          </ul>
+          ))}
         </div>
-        <p className="mt-6 border-t border-rule pt-5 text-sm text-ink-soft">
-          {terms} All prices are in SGD. GST is not included.
-        </p>
+
+        <div className="border-x border-b border-rule bg-paper-deep/40 px-6 py-6 sm:px-8">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <h3 className="text-sm font-semibold text-ink">Optional add-ons</h3>
+            <ul className="tnum flex flex-wrap gap-x-6 gap-y-2 text-sm">
+              {addons.map((addon) => (
+                <li key={addon.name} className="inline-flex items-baseline gap-2">
+                  <span className="text-ink-soft">{addon.name}</span>
+                  <span className="font-mono text-xs font-medium text-ink">{addon.price}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <p className="mt-5 border-t border-rule pt-4 text-xs leading-relaxed text-ink-soft">
+            {terms} All prices are in SGD. GST is not included.
+          </p>
+        </div>
       </div>
     </section>
   );

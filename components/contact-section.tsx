@@ -8,37 +8,30 @@ export function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="on-dark relative overflow-hidden bg-obsidian text-white"
+      className="on-dark bg-obsidian text-paper"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-40 right-0 size-[34rem] rounded-full bg-cobalt/25 blur-3xl"
-      />
-      <div className="relative z-10 mx-auto grid max-w-[84rem] gap-12 px-4 py-24 sm:px-8 sm:py-32 lg:grid-cols-12">
+      <div className="mx-auto grid max-w-[88rem] gap-10 px-4 py-20 sm:px-8 sm:py-28 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <p className="text-sm font-medium uppercase tracking-[0.12em] text-cobalt-wash">
-            Ready when you are
-          </p>
-          <h2 id="contact-title" className="display mt-4 text-[2.75rem] sm:text-[4.25rem]">
+          <h2 id="contact-title" className="display text-[2.6rem] text-paper sm:text-[4rem]">
             Let&apos;s build something that works for your brand.
           </h2>
-          <p className="mt-6 max-w-[52ch] text-white/75">
+          <p className="mt-5 max-w-[50ch] text-paper/75">
             Whether you run a clinic, a tuition centre, an F&amp;B shop or a local team, share a
             sentence or two about what you need and I will reply personally with next steps.
           </p>
         </div>
-        <div className="flex flex-col items-start gap-4 lg:col-span-5 lg:items-stretch lg:self-end">
+        <div className="flex flex-col items-start gap-3 lg:col-span-5 lg:items-stretch lg:self-end">
           <Link
             href="/inquire"
-            className="inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-cobalt px-7 text-lg font-medium text-white shadow-[0_12px_36px_-10px_rgba(37,65,232,0.85)] transition-all hover:-translate-y-0.5 hover:bg-[#3150ff]"
+            className="inline-flex min-h-13 items-center justify-between rounded-[4px] bg-cobalt px-6 text-base font-medium text-paper transition-colors hover:bg-cobalt-deep"
           >
-            Fill out a 60-second project brief
+            <span>Fill out a 60-second project brief</span>
             <ArrowIcon />
           </Link>
           <WhatsAppButton label="Message me on WhatsApp" size="lg" tone="paper" />
           <a
             href={mailtoHref("A project for Advocata Studios")}
-            className="inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full border border-white/25 px-7 text-lg text-white transition-colors hover:border-white hover:bg-white/10"
+            className="inline-flex min-h-13 items-center justify-center gap-2.5 rounded-[4px] border border-white/25 px-6 text-base text-paper transition-colors hover:border-paper hover:bg-white/10"
           >
             <MailIcon />
             {email}
@@ -47,7 +40,7 @@ export function ContactSection() {
             href={github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-2.5 text-white/70 underline hover:text-white lg:justify-center"
+            className="inline-flex min-h-11 items-center gap-2.5 text-sm text-paper/70 underline hover:text-paper lg:justify-center"
           >
             <GitHubIcon />
             github.com/anselmlong
