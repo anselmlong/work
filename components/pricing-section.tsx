@@ -40,11 +40,11 @@ const monthlyTiers: readonly Tier[] = [
   },
   {
     id: "business-monthly",
-    name: "Business & Parish Site",
+    name: "Business Website",
     badge: "Most popular",
     price: "S$139/mo",
     subline: "S$290 setup, 12-month minimum",
-    description: "Up to 5 pages for growing businesses, clinics, tuition centres and church ministries.",
+    description: "Up to 5 pages for growing small businesses, clinics, tuition centres and local teams.",
     features: [
       "Up to 5 custom pages (services, about, booking, FAQ)",
       "Structured enquiry or event signup flow",
@@ -61,7 +61,7 @@ const monthlyTiers: readonly Tier[] = [
     name: "Bots & AI Assistants",
     price: "From S$800",
     subline: "+ S$79/mo (bots) or + S$99/mo (AI chatbots)",
-    description: "WhatsApp/Telegram bots and AI assistants trained on your docs, pricing or weekly bulletins.",
+    description: "WhatsApp/Telegram bots and AI assistants trained on your docs, pricing or FAQs.",
     features: [
       "Bots & automations: from S$800 setup + S$79/mo",
       "AI chatbots & assistants: from S$1,200 setup + S$99/mo",
@@ -97,7 +97,7 @@ const oneOffTiers: readonly Tier[] = [
     badge: "Best for established brands",
     price: "S$990",
     subline: "+ S$39/mo care plan",
-    description: "Full multi-page presence for businesses and churches that prefer a single upfront payment.",
+    description: "Full multi-page presence for businesses and organisations that prefer a single upfront payment.",
     features: [
       "Up to 5 custom pages built for phone and desktop",
       "Structured enquiry or signup forms",
@@ -114,7 +114,7 @@ const oneOffTiers: readonly Tier[] = [
     name: "Bots & AI Assistants",
     price: "From S$800",
     subline: "+ monthly hosting & care",
-    description: "Custom WhatsApp/Telegram bots, ministry tools and AI assistants quoted at a fixed price.",
+    description: "Custom WhatsApp/Telegram bots, internal tools and AI assistants quoted at a fixed price.",
     features: [
       "Bots & automations: from S$800 setup + S$79/mo",
       "AI chatbots & assistants: from S$1,200 setup + S$99/mo",

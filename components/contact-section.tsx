@@ -23,8 +23,8 @@ export function ContactSection() {
             Let&apos;s build something that works for your brand.
           </h2>
           <p className="mt-6 max-w-[52ch] text-white/75">
-            Whether you run a small business, a clinic, a tuition centre or a church ministry,
-            share a sentence or two about what you need and I will reply personally with next steps.
+            Whether you run a clinic, a tuition centre, an F&amp;B shop or a local team, share a
+            sentence or two about what you need and I will reply personally with next steps.
           </p>
         </div>
         <div className="flex flex-col items-start gap-4 lg:col-span-5 lg:items-stretch lg:self-end">

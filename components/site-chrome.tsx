@@ -11,20 +11,6 @@ const nav = [
   ["FAQ", "/#faq"],
 ] as const;
 
-function BrandMark() {
-  return (
-    <span
-      aria-hidden="true"
-      className="inline-flex size-8 items-center justify-center rounded-lg bg-cobalt text-white shadow-[0_6px_18px_-6px_rgba(37,65,232,0.85)]"
-    >
-      <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.2">
-        <path d="M12 3.5 4.5 20.5h3.2l1.7-4h5.2l1.7 4h3.2L12 3.5Z" strokeLinejoin="round" />
-        <path d="M10.4 13.5h3.2" strokeLinecap="round" />
-      </svg>
-    </span>
-  );
-}
-
 export function WhatsAppButton({
   label = "WhatsApp",
   text,
@@ -76,10 +62,9 @@ export function SiteHeader({ variant = "light" }: { variant?: "light" | "dark" }
         <div className="mx-auto flex h-[4.5rem] max-w-[84rem] items-center justify-between gap-4 px-4 sm:px-8">
           <Link
             href="/"
-            className="inline-flex min-h-11 items-center gap-2.5 text-[1.25rem] font-semibold tracking-tight"
+            className="display inline-flex min-h-11 items-center text-[1.4rem] tracking-tight"
           >
-            <BrandMark />
-            <span>{brandName}</span>
+            {brandName}
           </Link>
           <nav aria-label="Main" className="hidden lg:block">
             <ul className="flex items-center gap-1">
@@ -120,10 +105,7 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-rule bg-paper">
       <div className="mx-auto flex max-w-[84rem] flex-col gap-4 px-4 py-10 text-base text-ink-soft sm:flex-row sm:items-center sm:justify-between sm:px-8">
-        <div className="flex items-center gap-2.5">
-          <BrandMark />
-          <p>{brandName}, Singapore. Run directly by Anselm Long.</p>
-        </div>
+        <p>{brandName}, Singapore. Run directly by Anselm Long.</p>
         <ul className="flex flex-wrap gap-x-5">
           <li>
             <Link href="/inquire" className="inline-flex min-h-11 items-center underline hover:text-ink">

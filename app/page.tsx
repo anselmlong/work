@@ -19,7 +19,7 @@ const laneLabel: Record<LaneId, string> = {
 const steps = [
   {
     title: "A short call",
-    text: "We talk through what your business or church needs and where time is being lost. No spec required.",
+    text: "We talk through what your business needs and where time is being lost. No spec required.",
   },
   {
     title: "A fixed quote",
@@ -76,8 +76,8 @@ function Services() {
         </div>
         <p className="max-w-[48ch] text-ink-soft lg:col-span-6 lg:self-end">
           Built for Singapore small businesses (shops, clinics, tuition centres, F&amp;B,
-          contractors) and churches or ministries. Start with a high-converting site, or automate
-          the work eating your week.
+          contractors) and local organisations. Start with a high-converting site, or automate the
+          work eating your week.
         </p>
       </div>
 

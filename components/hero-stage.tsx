@@ -277,8 +277,8 @@ export function HeroStage({ flagships }: { flagships: readonly Flagship[] }) {
             style={{ "--i": 2 } as CSSProperties}
           >
             Websites, WhatsApp &amp; Telegram bots, and AI assistants for Singapore small
-            businesses and churches. Built fast, hosted and cared for every month so you never
-            worry about the tech.
+            businesses. Built fast, hosted and cared for every month so you never worry about the
+            tech.
           </p>
 
           <div

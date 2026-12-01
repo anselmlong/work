@@ -17,9 +17,9 @@ const display = Source_Serif_4({
   display: "swap",
 });
 
-const title = "Advocata Studios, websites and AI for Singapore businesses and churches";
+const title = "Advocata Studios, websites and AI for Singapore businesses";
 const description =
-  "Advocata Studios builds websites, custom software and practical AI automation for small businesses, churches and ministries in Singapore. Run directly by Anselm Long.";
+  "Advocata Studios builds websites, bots and practical AI assistants for small businesses in Singapore. Run directly by Anselm Long.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

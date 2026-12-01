@@ -16,8 +16,8 @@ const requestTimeoutMs = 20_000;
 
 const examples = [
   "Dental clinic, 6 staff, bookings by phone",
+  "Renovation contractor, quotes sent over WhatsApp",
   "Tuition centre, parents keep asking about class schedules",
-  "Church office, weekly bulletins and volunteer rosters",
 ];
 
 const sizeLabel: Record<Idea["size"], string> = {
@@ -108,7 +108,7 @@ export function IdeasDemo() {
     if (text.length < minLength) {
       setState({
         kind: "error",
-        message: "Add a few words about your business or church first.",
+        message: "Add a few words about your business first.",
         description: text,
       });
       return;
@@ -161,12 +161,11 @@ export function IdeasDemo() {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5">
             <h2 id="demo-title" className="display text-[2.75rem] sm:text-[4rem]">
-              What could AI do for your business or church?
+              What could AI do for your business?
             </h2>
             <p className="mt-6 max-w-[44ch] text-paper/85">
-              Describe your business, church or ministry in a sentence or two. You get three
-              concrete ideas in plain language: what each one does, what it saves you, and roughly
-              how big a job it is.
+              Describe your business in a sentence or two. You get three concrete ideas in plain
+              language: what each one does, what it saves you, and roughly how big a job it is.
             </p>
             <p className="mt-4 max-w-[44ch] text-base text-paper/70">
               Written live by an AI model. Nothing you type is stored on this site.
@@ -175,7 +174,7 @@ export function IdeasDemo() {
 
           <form onSubmit={submit} className="lg:col-span-7" aria-busy={loading}>
             <label htmlFor={inputId} className="block text-lg font-medium">
-              Your business or church
+              Your business
             </label>
             <div className="demo-sheet mt-3 rounded-2xl bg-sheet p-2 text-ink shadow-[0_24px_60px_-30px_rgba(10,14,50,0.7)] has-[textarea:focus]:outline-2 has-[textarea:focus]:outline-offset-4 has-[textarea:focus]:outline-paper">
               <textarea

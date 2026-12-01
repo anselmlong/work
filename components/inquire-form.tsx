@@ -253,7 +253,7 @@ export function InquireForm() {
 
           <div>
             <label htmlFor="inquire-org" className="block text-base font-medium text-ink">
-              Business, church or organization{" "}
+              Business or organisation{" "}
               <span className="font-normal text-ink-soft">(optional)</span>
             </label>
             <input
@@ -262,7 +262,7 @@ export function InquireForm() {
               autoComplete="organization"
               value={organization}
               onChange={(e) => setOrganization(e.target.value)}
-              placeholder="e.g. Grace Community Church"
+              placeholder="e.g. Bright Smiles Dental"
               className={`${inputBase} mt-2`}
             />
           </div>
@@ -383,7 +383,7 @@ export function InquireForm() {
             maxLength={2000}
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            placeholder="Share what your business or church does, any pages or features you have in mind, or a link to your current site."
+            placeholder="Share what your business does, any pages or features you have in mind, or a link to your current site."
             aria-invalid={Boolean(fieldErrors.notes)}
             className={`${inputBase} mt-2 resize-y`}
           />

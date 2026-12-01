@@ -6,7 +6,7 @@ import { InquireForm } from "@/components/inquire-form";
 export const metadata: Metadata = {
   title: "Request a quote | Advocata Studios",
   description:
-    "Share what you need for your business or church website, AI automation, or custom software and receive a clear fixed quote in SGD.",
+    "Share what you need for your website, bot or AI assistant and receive a clear fixed quote in SGD.",
 };
 
 function FormFallback() {

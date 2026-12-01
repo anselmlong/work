@@ -21,22 +21,22 @@ export const lanes = [
     id: "websites",
     name: "Websites",
     price: "From S$79/mo",
-    pitch: "Business and church websites that look right on a phone and bring in enquiries or signups, with hosting and updates handled.",
-    items: ["Business & parish sites", "Booking & event signups", "Payments", "WhatsApp lead alerts"],
+    pitch: "Business websites that look right on a phone and bring in enquiries, with hosting and updates handled.",
+    items: ["Business sites", "Booking flows", "Payments", "WhatsApp lead alerts"],
   },
   {
     id: "software",
     name: "Bots & automations",
     price: "From S$800 + S$79/mo",
-    pitch: "WhatsApp and Telegram bots, ministry tools and internal dashboards that replace the spreadsheet, the inbox and the manual step.",
-    items: ["WhatsApp & Telegram bots", "Internal & ministry tools", "Dashboards", "Hosting & monitoring"],
+    pitch: "WhatsApp and Telegram bots and internal dashboards that replace the spreadsheet, the inbox and the manual step.",
+    items: ["WhatsApp & Telegram bots", "Internal tools", "Dashboards", "Hosting & monitoring"],
   },
   {
     id: "ai",
     name: "AI chatbots & assistants",
     price: "From S$1,200 + S$99/mo",
-    pitch: "Assistants trained on your docs, pricing, menus or weekly bulletins, hosted and kept up to date every month.",
-    items: ["Customer & parish chatbots", "Bulletin & document assistants", "Workflow automation"],
+    pitch: "Assistants trained on your docs, pricing, menus or FAQs, hosted and kept up to date every month.",
+    items: ["Customer chatbots", "Document assistants", "Workflow automation"],
   },
 ] as const;
 
