@@ -1,15 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #f5f1e8;
-  --paper-deep: #ece6d9;
-  --sheet: #fbf9f4;
-  --ink: #191714;
-  --ink-soft: #58524a;
-  --rule: #d9d1c1;
-  --cobalt: #2437b8;
-  --cobalt-deep: #1a2a94;
-  --cobalt-wash: #c9cff3;
+  --paper: #f8f7f3;
+  --paper-deep: #efede6;
+  --sheet: #ffffff;
+  --ink: #0f1117;
+  --ink-soft: #525763;
+  --rule: #dfddd5;
+  --cobalt: #2541e8;
+  --cobalt-deep: #1a30b8;
+  --cobalt-wash: #c7d2fe;
+  --obsidian: #0b0d13;
+  --obsidian-card: #131722;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -25,6 +27,8 @@
   --color-cobalt: var(--cobalt);
   --color-cobalt-deep: var(--cobalt-deep);
   --color-cobalt-wash: var(--cobalt-wash);
+  --color-obsidian: var(--obsidian);
+  --color-obsidian-card: var(--obsidian-card);
 }
 
 @layer base {
