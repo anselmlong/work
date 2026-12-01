@@ -61,7 +61,7 @@ export function HeroStage() {
       <div className="mx-auto max-w-[88rem] px-4 sm:px-8">
         <div className="grid lg:grid-cols-12">
           {/* Left column: clear offer and actions */}
-          <div className="flex flex-col justify-between py-10 sm:py-12 lg:col-span-5 lg:border-r lg:border-rule lg:py-12 lg:pr-10">
+          <div className="flex flex-col justify-center py-10 sm:py-12 lg:col-span-5 lg:border-r lg:border-rule lg:py-12 lg:pr-10">
             <div>
               <h1
                 id="hero-title"
@@ -108,13 +108,6 @@ export function HeroStage() {
                   <ArrowIcon />
                 </Link>
               </div>
-            </div>
-
-            <div className="mt-8 border-t border-rule pt-4 text-sm text-ink-soft">
-              <p className="font-medium text-ink">Run directly by Anselm Long, Singapore</p>
-              <p className="mt-0.5">
-                Software engineering experience at Visa and Open Government Products (GovTech).
-              </p>
             </div>
           </div>
 

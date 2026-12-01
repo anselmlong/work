@@ -36,10 +36,14 @@ const steps = [
 
 const faqs = [
   {
+    q: "Who is behind Advocata Studios?",
+    a: "Advocata Studios is run directly by Anselm Long in Singapore, with software engineering experience at Visa and Open Government Products (GovTech).",
+  },
+  {
     q: "Do I own the site?",
     a: "Yes. On one-off builds, you own everything from day one. On monthly plans, you can cancel anytime after 12 months and take the full code and handover, or buy out early anytime.",
   },
-  { q: "What if you disappear?", a: "Everything is in your name plus a written handover doc." },
+  { q: "What if the studio closes?", a: "Everything is registered in your name plus a written handover doc." },
   { q: "What is not included?", a: "Copywriting, photos, domain purchase, email, branding, and ads." },
   {
     q: "What counts as small edits on the care plan?",
@@ -51,7 +55,7 @@ const faqs = [
   },
   {
     q: "How are bots and AI projects priced?",
-    a: "After a short call I send a fixed quote. Bots and automations start from S$800 setup + S$79/mo, and AI chatbots start from S$1,200 setup + S$99/mo for hosting, monitoring and updates.",
+    a: "After a short call we send a fixed quote. Bots and automations start from S$800 setup + S$79/mo, and AI chatbots start from S$1,200 setup + S$99/mo for hosting, monitoring and updates.",
   },
   {
     q: "What happens to what I type into the AI demo?",
@@ -276,26 +280,13 @@ function About() {
         </h2>
         <div className="lg:col-span-7">
           <p className="display text-[1.6rem] leading-snug text-ink sm:text-[2rem]">
-            {brandName} is run directly by Anselm Long. The person on your first call is the
-            engineer who designs, builds and maintains your site.
+            {brandName} is an independent Singapore software studio. The engineer on your first
+            call is the one who designs, builds and maintains your site.
           </p>
           <p className="mt-5 max-w-[60ch] text-ink-soft">
-            With software engineering experience at Visa and Open Government Products (GovTech),
-            every project is built with the same care, speed and reliability, without big-agency
-            overhead.
+            Every project is built in-house for speed, clarity and reliability, without big-agency
+            layers, account managers or surprise retainers.
           </p>
-          <dl className="mt-8 grid border border-rule bg-sheet sm:grid-cols-2 sm:divide-x sm:divide-rule">
-            <div className="border-b border-rule p-5 sm:border-b-0">
-              <dt className="font-mono text-xs text-ink-soft">SOFTWARE ENGINEERING</dt>
-              <dd className="mt-1.5 text-lg font-semibold text-ink">Visa</dd>
-            </div>
-            <div className="p-5">
-              <dt className="font-mono text-xs text-ink-soft">SOFTWARE ENGINEERING</dt>
-              <dd className="mt-1.5 text-lg font-semibold text-ink">
-                Open Government Products (GovTech)
-              </dd>
-            </div>
-          </dl>
         </div>
       </div>
     </section>

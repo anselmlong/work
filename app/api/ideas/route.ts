@@ -128,7 +128,7 @@ export async function POST(request: Request) {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
         "HTTP-Referer": "https://work.anselmlong.com",
-        "X-Title": "Anselm Long",
+        "X-Title": "Advocata Studios",
       },
       body: JSON.stringify({
         model: process.env.OPENROUTER_MODEL || "anthropic/claude-haiku-4.5",

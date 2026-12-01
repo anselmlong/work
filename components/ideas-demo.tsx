@@ -30,7 +30,7 @@ const sizeSteps: Record<Idea["size"], number> = { small: 1, medium: 2, larger: 3
 
 function enquiry(description: string, ideas?: Idea[]) {
   const lines = [
-    "Hi Anselm, I tried the AI ideas demo on Advocata Studios.",
+    "Hi Advocata Studios, I tried the AI ideas demo on your site.",
     `My business: ${description}`,
   ];
   if (ideas) lines.push(`Ideas I would like to talk about: ${ideas.map((idea) => idea.title).join("; ")}`);

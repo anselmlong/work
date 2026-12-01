@@ -26,7 +26,7 @@ const mono = Geist_Mono({
 
 const title = "Advocata Studios, websites and AI for Singapore businesses";
 const description =
-  "Advocata Studios builds websites, bots and practical AI assistants for small businesses in Singapore. Run directly by Anselm Long.";
+  "Advocata Studios builds websites, bots and practical AI assistants for small businesses in Singapore.";
 
 const directionContract = `<!--
 THESIS: Advocata Studios as a live kinetic type specimen where moving the pointer or typing your own brand name morphs monumental variable lettering in real time, refusing dark-mode SaaS dot-grids, status pills, and soft-shadow card templates.

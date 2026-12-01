@@ -526,7 +526,7 @@ export function QuoteBuilder() {
           <div className="mb-6 flex items-start justify-between border-b border-ink pb-4">
             <div>
               <p className="display text-[1.5rem] leading-tight text-ink">Advocata Studios</p>
-              <p className="mt-0.5 text-xs text-ink-soft">Anselm Long, Singapore</p>
+              <p className="mt-0.5 text-xs text-ink-soft">Singapore</p>
               <p className="mt-1 text-[11px] text-ink-soft">
                 anselmpius@gmail.com | work.anselmlong.com
               </p>
@@ -660,7 +660,7 @@ export function QuoteBuilder() {
               <p className="text-[10px] text-ink-soft">Client acceptance and date</p>
             </div>
             <div className="border-t border-rule pt-1.5">
-              <p className="text-[10px] text-ink-soft">Advocata Studios (Anselm Long)</p>
+              <p className="text-[10px] text-ink-soft">Advocata Studios</p>
             </div>
           </div>
         </div>

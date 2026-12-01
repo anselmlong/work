@@ -166,18 +166,8 @@ export const projects: readonly Project[] = [
     image: "/work/bots.webp",
     alt: "A page of Telegram bots for daily readings, aircon credits, and a group counter",
     summary:
-      "Church and community bots I run: daily Catholic Mass readings delivered at an hour you choose, aircon credit alerts, and a group chat counter.",
+      "Community bots in daily use: scheduled readings at an hour you choose, aircon credit alerts, and a group chat counter.",
     lane: "software",
-  },
-  {
-    slug: "anselmlong",
-    name: "anselmlong.com",
-    href: "https://anselmlong.com",
-    host: "anselmlong.com",
-    image: "/work/personal.webp",
-    alt: "Anselm Long's own site, with his name set over a photograph of the Golden Gate Bridge",
-    summary: "My own site: the work, the writing, and a way to ask a question.",
-    lane: "websites",
   },
 ];
 

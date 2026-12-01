@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowIcon, WhatsAppIcon } from "./icons";
-import { brandName, email, github, mailtoHref, whatsappHref } from "@/lib/site";
+import { brandName, email, mailtoHref, whatsappHref } from "@/lib/site";
 
 const nav = [
   ["Services", "/#services"],
@@ -95,7 +95,7 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-rule bg-paper">
       <div className="mx-auto flex max-w-[88rem] flex-col gap-4 px-4 py-10 text-sm text-ink-soft sm:flex-row sm:items-center sm:justify-between sm:px-8">
-        <p>{brandName}, Singapore. Run directly by Anselm Long.</p>
+        <p>{brandName}, Singapore.</p>
         <ul className="flex flex-wrap gap-x-6">
           <li>
             <Link href="/inquire" className="inline-flex min-h-11 items-center underline hover:text-ink">
@@ -108,17 +108,6 @@ export function SiteFooter() {
               className="inline-flex min-h-11 items-center underline hover:text-ink"
             >
               {email}
-            </a>
-          </li>
-          <li>
-            <a
-              href={github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center underline hover:text-ink"
-            >
-              GitHub
-              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </li>
         </ul>

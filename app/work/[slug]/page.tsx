@@ -19,7 +19,7 @@ const shareImage = {
   url: "/opengraph-image.png",
   width: 1200,
   height: 630,
-  alt: "Advocata Studios, run by Anselm Long in Singapore. Websites, bots and practical AI assistants for small businesses.",
+  alt: "Advocata Studios, Singapore. Websites, bots and practical AI assistants for small businesses.",
 };
 
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {

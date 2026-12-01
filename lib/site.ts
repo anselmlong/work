@@ -4,7 +4,7 @@ export const email = "anselmpius@gmail.com";
 export const github = "https://github.com/anselmlong";
 
 const whatsappNumber = "6588536376";
-const greeting = "Hi Anselm, I found Advocata Studios and would like to talk about a project.";
+const greeting = "Hi Advocata Studios, I found your site and would like to talk about a project.";
 
 export function whatsappHref(text: string = greeting) {
   return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;

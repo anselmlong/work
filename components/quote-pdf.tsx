@@ -213,7 +213,7 @@ export function QuotePDF({ draft }: { draft: QuoteDraft }) {
         <View style={styles.header}>
           <View>
             <Text style={styles.brand}>Advocata Studios</Text>
-            <Text style={styles.brandSub}>Anselm Long, Singapore</Text>
+            <Text style={styles.brandSub}>Singapore</Text>
             <Text style={styles.brandMeta}>anselmpius@gmail.com | work.anselmlong.com</Text>
           </View>
           <View>
@@ -309,7 +309,7 @@ export function QuotePDF({ draft }: { draft: QuoteDraft }) {
             <Text style={styles.sigLabel}>Client acceptance and date</Text>
           </View>
           <View style={styles.sigBlockLast}>
-            <Text style={styles.sigLabel}>Advocata Studios (Anselm Long)</Text>
+            <Text style={styles.sigLabel}>Advocata Studios</Text>
           </View>
         </View>
       </Page>

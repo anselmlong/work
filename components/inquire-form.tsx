@@ -151,7 +151,7 @@ export function InquireForm() {
 
   if (submitted) {
     const waText = [
-      `Hi Anselm, I just submitted an inquiry on Advocata Studios (${selectedServiceOption.shortLabel}).`,
+      `Hi Advocata Studios, I just submitted an inquiry (${selectedServiceOption.shortLabel}).`,
       organization.trim() ? `Name: ${name.trim()} (${organization.trim()})` : `Name: ${name.trim()}`,
     ].join("\n");
 
