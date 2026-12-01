@@ -14,7 +14,7 @@ colors:
   obsidian: "#0d0d0d"
 typography:
   display:
-    fontFamily: "Bricolage Grotesque, ui-sans-serif, sans-serif"
+    fontFamily: "Commissioner, ui-sans-serif, sans-serif"
     fontWeight: 600
     lineHeight: 1.02
     letterSpacing: "-0.028em"
@@ -59,7 +59,7 @@ Advocata Studios is set as an interactive Swiss foundry type specimen (`seed: d6
 
 ## Typography & Interaction
 
-- **Display:** `Bricolage Grotesque` variable font (`wght` 200..800, `wdth` 75..100, `opsz` 12..96). In the hero specimen plate, moving the pointer across the stage continuously interpolates `wght` and `wdth` in real time, synced with live `WEIGHT AXIS` and `WIDTH AXIS` sliders, a vertical cobalt axis gauge, a breathing glyph strip, and an editable brand-name input so visitors can test their own business name live.
+- **Display:** `Commissioner` variable font (`wght` 100..900, `FLAR` 0..100, `VOLM` 0..100, `slnt` -12..0). In the hero specimen plate, moving the pointer across the stage continuously interpolates `wght` (hairline to black) and `FLAR` (clean Swiss grotesque to sculpted flared terminals) in real time, synced with live `WEIGHT AXIS` and `FLARE AXIS` sliders, a vertical cobalt axis gauge, a breathing glyph strip, and an editable brand-name input so visitors can test their own business name live.
 - **Body:** `Geist` at 17px (`1.0625rem`) with 1.6 line height.
 - **Mono:** `Geist Mono` reserved strictly for axis coordinates, tabular SGD prices, hostnames, and character counts.
 

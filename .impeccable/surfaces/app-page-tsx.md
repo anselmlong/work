@@ -19,8 +19,8 @@ Proof: live interactive variable-type specimen, live OpenRouter AI ideas demo, t
 
 THESIS: Advocata Studios as a live Swiss foundry kinetic type specimen (`variable-font-specimen`), refusing dark SaaS dot-grids, pulsing status pills, gradient text, and soft-shadow card templates.
 
-FIRST VIEWPORT: 12-column hairline-ruled grid on `#FAFAF8`. Left 5 columns hold the monumental headline ("We advocate for your brand."), concise offer, rectangular cobalt `Start a project` and WhatsApp controls, and Visa/OGP trust line. Right 7 columns hold the live pointer-tracking variable-type specimen with click-to-type brand preview, vertical cobalt axis gauge, breathing glyph strip, and live Weight/Width sliders.
+FIRST VIEWPORT: 12-column hairline-ruled grid on `#FAFAF8`. Left 5 columns hold the monumental headline ("We advocate for your brand."), concise offer, rectangular cobalt `Start a project` and WhatsApp controls, and Visa/OGP trust line. Right 7 columns hold the live pointer-tracking variable-type specimen (`Commissioner`, `wght` + `FLAR`) with click-to-type brand preview, vertical cobalt axis gauge, breathing glyph strip, and live Weight/Flare sliders.
 
-Memorable moment: sweeping the cursor across the hero specimen (or typing your own business name into it) and watching the variable lettering and glyph set flex weight and width in real time, followed by the obsidian live AI ideas band and hairline-ruled Monthly/One-off pricing switch.
+Memorable moment: sweeping the cursor across the hero specimen (or typing your own business name into it) and watching the variable lettering and glyph set morph smoothly from crisp Swiss grotesque to sculpted flared terminals in real time, followed by the obsidian live AI ideas band and hairline-ruled Monthly/One-off pricing switch.
 
 FORM: Kinetic Type Specimen (`challenger-specimen` / `variable-font-specimen`), seed: d656021e.

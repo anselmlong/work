@@ -6,24 +6,24 @@ import { ArrowIcon, WhatsAppIcon } from "./icons";
 import { whatsappHref } from "@/lib/site";
 
 const PRESETS = [
-  { label: "Advocata", text: "Advocata", wght: 640, wdth: 94 },
-  { label: "Bold", text: "Stand out.", wght: 800, wdth: 100 },
-  { label: "Editorial", text: "Your brand.", wght: 340, wdth: 78 },
+  { label: "Advocata", text: "Advocata", wght: 640, flar: 68 },
+  { label: "Swiss", text: "Stand out.", wght: 780, flar: 0 },
+  { label: "Sculpted", text: "Your brand.", wght: 420, flar: 100 },
 ] as const;
 
-const MIN_WGHT = 200;
-const MAX_WGHT = 800;
-const MIN_WDTH = 75;
-const MAX_WDTH = 100;
+const MIN_WGHT = 100;
+const MAX_WGHT = 900;
+const MIN_FLAR = 0;
+const MAX_FLAR = 100;
 
 export function HeroStage() {
   const stageRef = useRef<HTMLDivElement>(null);
   const wghtId = useId();
-  const wdthId = useId();
+  const flarId = useId();
 
   const [specimenText, setSpecimenText] = useState("Advocata");
   const [wght, setWght] = useState(640);
-  const [wdth, setWdth] = useState(94);
+  const [flar, setFlar] = useState(68);
   const [pointerTracking, setPointerTracking] = useState(true);
   const [isTrackingNow, setIsTrackingNow] = useState(false);
 
@@ -42,9 +42,9 @@ export function HeroStage() {
     const ny = Math.max(0, Math.min(1, (event.clientY - rect.top) / Math.max(1, rect.height)));
 
     const nextWght = Math.round(MIN_WGHT + nx * (MAX_WGHT - MIN_WGHT));
-    const nextWdth = Math.round(MAX_WDTH - ny * (MAX_WDTH - MIN_WDTH));
+    const nextFlar = Math.round(MAX_FLAR - ny * (MAX_FLAR - MIN_FLAR));
     setWght(nextWght);
-    setWdth(nextWdth);
+    setFlar(nextFlar);
     setIsTrackingNow(true);
   }
 
@@ -53,7 +53,7 @@ export function HeroStage() {
   }
 
   const wghtPct = ((wght - MIN_WGHT) / (MAX_WGHT - MIN_WGHT)) * 100;
-  const wdthPct = ((wdth - MIN_WDTH) / (MAX_WDTH - MIN_WDTH)) * 100;
+  const flarPct = ((flar - MIN_FLAR) / (MAX_FLAR - MIN_FLAR)) * 100;
   const activeSpecimen = specimenText.trim() || "Advocata";
 
   return (
@@ -67,7 +67,7 @@ export function HeroStage() {
                 id="hero-title"
                 className="display text-[2.85rem] leading-[0.98] text-ink sm:text-[3.75rem] lg:text-[4.2rem]"
                 style={{
-                  fontVariationSettings: `"wght" ${Math.max(480, Math.min(760, wght))}, "wdth" ${wdth}, "opsz" 72`,
+                  fontVariationSettings: `"wght" ${Math.max(500, Math.min(780, wght))}, "FLAR" ${flar}`,
                 }}
               >
                 We advocate for your brand.
@@ -125,8 +125,8 @@ export function HeroStage() {
                 {PRESETS.map((preset) => {
                   const active =
                     specimenText === preset.text &&
-                    Math.abs(wght - preset.wght) < 25 &&
-                    Math.abs(wdth - preset.wdth) < 4;
+                    Math.abs(wght - preset.wght) < 35 &&
+                    Math.abs(flar - preset.flar) < 12;
                   return (
                     <button
                       key={preset.label}
@@ -134,7 +134,7 @@ export function HeroStage() {
                       onClick={() => {
                         setSpecimenText(preset.text);
                         setWght(preset.wght);
-                        setWdth(preset.wdth);
+                        setFlar(preset.flar);
                       }}
                       className={`min-h-10 rounded-[4px] border px-3 text-xs font-medium transition-colors ${
                         active
@@ -193,7 +193,7 @@ export function HeroStage() {
                   aria-label="Type your brand name"
                   className="display w-full bg-transparent text-[clamp(3.3rem,8.8vw,7.8rem)] leading-[0.95] text-ink outline-none placeholder:text-ink-soft/40"
                   style={{
-                    fontVariationSettings: `"wght" ${wght}, "wdth" ${wdth}, "opsz" 96`,
+                    fontVariationSettings: `"wght" ${wght}, "FLAR" ${flar}`,
                   }}
                 />
                 <p className="mt-3 font-mono text-xs text-ink-soft">
@@ -209,25 +209,25 @@ export function HeroStage() {
                 className="relative z-10 mt-6 truncate border-t border-rule/80 pt-3 pr-10 text-sm tracking-[0.22em] text-ink/70"
                 style={{
                   fontFamily: "var(--font-display)",
-                  fontVariationSettings: `"wght" ${wght}, "wdth" ${wdth}, "opsz" 24`,
+                  fontVariationSettings: `"wght" ${wght}, "FLAR" ${flar}`,
                 }}
               >
                 ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
               </p>
 
-              {/* Vertical cobalt axis gauge (exact foundry grammar) */}
+              {/* Vertical cobalt flare-axis gauge */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-y-8 right-5 flex flex-col items-center justify-between"
               >
-                <span className="font-mono text-[10px] text-ink-soft">{MAX_WDTH}</span>
+                <span className="font-mono text-[10px] text-ink-soft">{MAX_FLAR}</span>
                 <div className="relative my-2 w-px flex-1 bg-cobalt/35">
                   <span
                     className="absolute left-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cobalt transition-[top] duration-75"
-                    style={{ top: `${100 - wdthPct}%` }}
+                    style={{ top: `${100 - flarPct}%` }}
                   />
                 </div>
-                <span className="font-mono text-[10px] text-ink-soft">{MIN_WDTH}</span>
+                <span className="font-mono text-[10px] text-ink-soft">{MIN_FLAR}</span>
               </div>
             </div>
 
@@ -263,29 +263,29 @@ export function HeroStage() {
 
               <div>
                 <div className="flex items-center justify-between font-mono text-xs">
-                  <label htmlFor={wdthId} className="text-ink-soft">
-                    WIDTH AXIS
+                  <label htmlFor={flarId} className="text-ink-soft">
+                    FLARE AXIS
                   </label>
-                  <span className="tnum font-medium text-ink">wdth {wdth}</span>
+                  <span className="tnum font-medium text-ink">FLAR {flar}</span>
                 </div>
                 <div className="mt-3">
                   <input
-                    id={wdthId}
+                    id={flarId}
                     type="range"
-                    min={MIN_WDTH}
-                    max={MAX_WDTH}
-                    value={wdth}
+                    min={MIN_FLAR}
+                    max={MAX_FLAR}
+                    value={flar}
                     onChange={(e) => {
                       setPointerTracking(false);
-                      setWdth(Number(e.target.value));
+                      setFlar(Number(e.target.value));
                     }}
                     className="specimen-range"
                   />
                 </div>
                 <div className="mt-1.5 flex justify-between font-mono text-[11px] text-ink-soft">
-                  <span>{MIN_WDTH}</span>
-                  <span>{Math.round(wdthPct)}%</span>
-                  <span>{MAX_WDTH}</span>
+                  <span>{MIN_FLAR}</span>
+                  <span>{Math.round(flarPct)}%</span>
+                  <span>{MAX_FLAR}</span>
                 </div>
               </div>
             </div>
